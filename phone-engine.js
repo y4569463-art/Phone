@@ -206,12 +206,12 @@ $("nm").onclick=function(){s=s.slice(0,-1);$("nm").innerHTML=s||"&nbsp;"};
 $("go").onclick=function(){if(s)call(s)};
 A.querySelectorAll(".r[data-n]").forEach(function(r){r.onclick=function(){call(r.dataset.n)}});
 }
-var VIEW=null,CALL=null,ringT,bnT;
+var VIEW=null,CALL=null,ringT,_bnT;
 function colorOf(nm){var c=(D.contacts||[]).filter(function(x){return x.name===nm})[0];return c?c.color:"#64748b"}
 function banner(app,title,text,color,cb){
 if(DND)return;
 var b=$("bn");b.innerHTML='<i style="background:'+color+'"></i><div><b>'+esc(app)+' · '+esc(title)+'</b><span>'+esc(text)+'</span></div>';
-b.classList.add("on");clearTimeout(bnT);bnT=setTimeout(function(){b.classList.remove("on")},4500);
+b.classList.add("on");clearTimeout(_bnT);_bnT=setTimeout(function(){b.classList.remove("on")},4500);
 b.onclick=function(){b.classList.remove("on");cb()};
 }
 function fire(e){
